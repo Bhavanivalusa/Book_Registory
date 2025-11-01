@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Registry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Book Registry</h1>
+            <p>Manage your book collection</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Add Book Form -->
+            <div class="card form-card">
+                <h2>➕ Add New Book</h2>
+                
+                <div id="message" class="message hidden"></div>
+                
+                <div id="bookFormContainer">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            name="title" 
+                            placeholder="Enter book title"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author</label>
+                        <input 
+                            type="text" 
+                            id="author" 
+                            name="author" 
+                            placeholder="Enter author name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price ($)</label>
+                        <input 
+                            type="number" 
+                            id="price" 
+                            name="price" 
+                            step="0.01" 
+                            min="0"
+                            placeholder="0.00"
+                        >
+                    </div>
+
+                    <button id="submitBtn" class="btn btn-primary">Add Book</button>
+                </div>
+            </div>
+
+            <!-- Book List -->
+            <div class="card list-card">
+                <div class="list-header">
+                    <h2>Book Collection</h2>
+                    <span id="bookCount" class="badge">0</span>
+                </div>
+                
+                <div id="loadingMessage" class="loading">Loading books...</div>
+                <div id="bookList" class="book-list"></div>
+            </div>
+        </div>
+
+        <footer>
+  <div class="api-info">
+    <h3 onclick="toggleAPIInfo()" class="api-header">
+      ⚙️ API Endpoints <span id="toggleIcon">▼</span>
+    </h3>
+    <div id="apiContent" class="api-content">
+      <code>GET /books</code> — Retrieve all books<br>
+      <code>POST /books</code> — Add a new book
+    </div>
+  </div>
+</footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
